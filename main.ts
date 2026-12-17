@@ -1,7 +1,7 @@
 import { readdirSync, statSync, mkdirSync, openSync, readSync, writeSync, closeSync } from "node:fs";
 
-// Read every *.in in the input dir in chunks (never the whole file at once), write the
-// header line once, drop any later line already seen, end every *.out line with a newline.
+// Read each *.in in bounded chunks (never load a whole file), write the header once,
+// skip any later line already seen, and end every *.out line with a newline.
 const IN = process.env.MAKEFUN_INPUT_DIR || "/input";
 const OUT = process.env.MAKEFUN_OUTPUT_DIR || "/output";
 const CHUNK = 1 << 22;
